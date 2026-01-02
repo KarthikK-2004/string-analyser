@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Analyzer Tool - Web Version</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-code"></i> String Analyzer Tool</h1>
+            <p>Advanced String Operations & Analysis</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="card">
+                    <h2><i class="fas fa-edit"></i> Input String</h2>
+                    <textarea 
+                        id="inputString" 
+                        placeholder="Enter your string here to analyze..."
+                        rows="4"
+                    >Hello World! Welcome to String Analyzer.</textarea>
+                    <div class="button-group">
+                        <button onclick="analyzeString()" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Analyze String
+                        </button>
+                        <button onclick="clearAll()" class="btn btn-secondary">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                        <button onclick="loadSample()" class="btn btn-info">
+                            <i class="fas fa-file-text"></i> Load Sample
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <!-- Basic Analysis -->
+                <div class="card">
+                    <h2><i class="fas fa-chart-bar"></i> Basic Analysis</h2>
+                    <div id="basicAnalysis" class="analysis-grid">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+
+                <!-- String Operations -->
+                <div class="card">
+                    <h2><i class="fas fa-tools"></i> String Operations</h2>
+                    <div class="operations-grid">
+                        <div class="operation-group">
+                            <h3>Case Conversion</h3>
+                            <div id="caseOperations"></div>
+                        </div>
+                        <div class="operation-group">
+                            <h3>String Modifications</h3>
+                            <div id="modificationOperations"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Character & Substring Operations -->
+                <div class="card">
+                    <h2><i class="fas fa-cut"></i> Character & Substring Operations</h2>
+                    <div class="char-operations">
+                        <div class="operation-panel">
+                            <h3>Extract Character</h3>
+                            <div class="input-group">
+                                <input type="number" id="charIndex" placeholder="Index" min="0">
+                                <button onclick="extractCharacter()" class="btn btn-small">Extract</button>
+                            </div>
+                            <div id="charResult" class="result-display"></div>
+                        </div>
+                        
+                        <div class="operation-panel">
+                            <h3>Extract Substring</h3>
+                            <div class="input-group">
+                                <input type="number" id="startIndex" placeholder="Start" min="0">
+                                <input type="number" id="endIndex" placeholder="End (optional)">
+                                <button onclick="extractSubstring()" class="btn btn-small">Extract</button>
+                            </div>
+                            <div id="substringResult" class="result-display"></div>
+                        </div>
+
+                        <div class="operation-panel">
+                            <h3>Replace Characters</h3>
+                            <div class="input-group">
+                                <input type="text" id="oldChar" placeholder="Old char" maxlength="1">
+                                <input type="text" id="newChar" placeholder="New char" maxlength="1">
+                                <button onclick="replaceCharacters()" class="btn btn-small">Replace</button>
+                            </div>
+                            <div id="replaceResult" class="result-display"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Analysis -->
+                <div class="card">
+                    <h2><i class="fas fa-microscope"></i> Advanced Analysis</h2>
+                    <div id="advancedAnalysis" class="analysis-grid">
+                        <!-- Advanced results will be populated here -->
+                    </div>
+                </div>
+
+                <!-- String Buffer Simulator -->
+                <div class="card">
+                    <h2><i class="fas fa-memory"></i> String Buffer Simulator</h2>
+                    <div class="buffer-operations">
+                        <div class="buffer-display">
+                            <h3>Current Buffer Content:</h3>
+                            <div id="bufferContent" class="buffer-content">"Hello World"</div>
+                        </div>
+                        
+                        <div class="buffer-controls">
+                            <div class="operation-panel">
+                                <h4>Append</h4>
+                                <div class="input-group">
+                                    <input type="text" id="appendText" placeholder="Text to append">
+                                    <button onclick="appendToBuffer()" class="btn btn-small">Append</button>
+                                </div>
+                            </div>
+                            
+                            <div class="operation-panel">
+                                <h4>Insert</h4>
+                                <div class="input-group">
+                                    <input type="number" id="insertIndex" placeholder="Index" min="0">
+                                    <input type="text" id="insertText" placeholder="Text to insert">
+                                    <button onclick="insertIntoBuffer()" class="btn btn-small">Insert</button>
+                                </div>
+                            </div>
+                            
+                            <div class="operation-panel">
+                                <h4>Delete</h4>
+                                <div class="input-group">
+                                    <input type="number" id="deleteStart" placeholder="Start" min="0">
+                                    <input type="number" id="deleteEnd" placeholder="End">
+                                    <button onclick="deleteFromBuffer()" class="btn btn-small">Delete</button>
+                                </div>
+                            </div>
+                            
+                            <div class="operation-panel">
+                                <h4>Actions</h4>
+                                <div class="button-group">
+                                    <button onclick="reverseBuffer()" class="btn btn-small">Reverse</button>
+                                    <button onclick="resetBuffer()" class="btn btn-small">Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- String Comparison -->
+                <div class="card">
+                    <h2><i class="fas fa-balance-scale"></i> String Comparison</h2>
+                    <div class="comparison-section">
+                        <div class="comparison-inputs">
+                            <div class="input-group">
+                                <label>String 1:</label>
+                                <input type="text" id="compareString1" placeholder="First string">
+                            </div>
+                            <div class="input-group">
+                                <label>String 2:</label>
+                                <input type="text" id="compareString2" placeholder="Second string">
+                            </div>
+                            <div class="comparison-controls">
+                                <button onclick="compareStrings()" class="btn btn-primary">Compare</button>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="ignoreCase"> Ignore Case
+                                </label>
+                            </div>
+                        </div>
+                        <div id="comparisonResults" class="comparison-results"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2024 String Analyzer Tool - Web Version | Demonstrates Advanced String Operations</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
